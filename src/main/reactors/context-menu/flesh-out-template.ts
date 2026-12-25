@@ -115,19 +115,19 @@ function convertMenuAction(wind: string, payload: MenuItem, runtime: Runtime) {
       return actions.openInExternalBrowser({ url: urls.termsOfService });
     case "menu.help.view_license":
       return actions.openInExternalBrowser({
-        url: `${urls.itchRepo}/blob/master/LICENSE`,
+        url: `${urls.appRepo}/blob/master/LICENSE`,
       });
     case "menu.help.report_issue":
       return actions.openInExternalBrowser({
-        url: `${urls.itchRepo}/issues/new`,
+        url: `${urls.appRepo}/issues/new`,
       });
     case "menu.help.search_issue":
       return actions.openInExternalBrowser({
-        url: `${urls.itchRepo}/search?type=Issues`,
+        url: `${urls.appRepo}/search?type=Issues`,
       });
     case "menu.help.release_notes":
       return actions.openInExternalBrowser({
-        url: `${urls.itchRepo}/releases`,
+        url: `${urls.appRepo}/releases`,
       });
     default:
       return null;

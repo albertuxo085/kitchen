@@ -60,7 +60,12 @@ export function parseSearchPage(html: string, adult: boolean): StoreGame[] {
       id,
       url,
       title: text(title.inner),
-      author: text(find(cell, "div", "game_author")?.inner ?? ""),
+      // only the link: verified accounts have a badge with text next to it
+      author: text(
+        find(cell, "div", "game_author")?.inner.match(
+          /<a\b[^>]*>([\s\S]*?)<\/a>/
+        )?.[1] ?? ""
+      ),
       shortText: text(find(cell, "div", "game_text")?.inner ?? ""),
       genre: text(find(cell, "div", "game_genre")?.inner ?? ""),
       price: text(find(cell, "div", "price_value")?.inner ?? ""),

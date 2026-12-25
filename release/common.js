@@ -47,13 +47,9 @@ export function getBuildVersion() {
   return getBuildTag().replace(/^v/, "").replace(/-.+$/, "");
 }
 
-/** @returns {string} The app's name (itch or kitch) */
+/** @returns {string} The app's name, see also src/common/constants/brand.ts */
 export function getAppName() {
-  if (/-canary$/.test(getBuildTag())) {
-    return "kitch";
-  } else {
-    return "itch";
-  }
+  return "kitchen";
 }
 
 /** @returns {string} Returns canary or stable */
@@ -66,7 +62,7 @@ export function getChannelName() {
 }
 
 /**
- * @returns {string} The macOS app bundle ID for itch or kitch
+ * @returns {string} The macOS app bundle ID
  */
 export function appBundleId() {
   return `io.${getAppName()}.mac`;

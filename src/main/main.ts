@@ -52,7 +52,9 @@ import { stopForwarding } from "common/util/store-sync";
 const SHUTDOWN_FLAG = "--shutdown";
 
 // distinct from itch, so that Windows doesn't group both apps together
-const appUserModelId = env.isCanary ? "io.itch.kitch" : "io.itch.itch";
+const appUserModelId = env.isCanary
+  ? "io.github.albertuxo085.kitchen"
+  : "io.itch.itch";
 
 const registerSync = (
   syncHandlers: SyncIpcHandlers,

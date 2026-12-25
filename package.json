@@ -1,16 +1,16 @@
 {
-  "name": "kitch",
-  "productName": "kitch",
-  "desktopName": "kitch",
+  "name": "kitchen",
+  "productName": "kitchen",
+  "desktopName": "kitchen",
   "version": "26.22.0",
-  "description": "itch.io desktop client",
+  "description": "Unofficial fork of the itch.io desktop app",
   "keywords": [
     "itch.io",
     "games"
   ],
-  "repository": "https://github.com/itchio/itch",
-  "bugs": "https://github.com/itchio/itch/issues",
-  "author": "itch.io team <support@itch.io>",
+  "repository": "https://github.com/albertuxo085/kitchen",
+  "bugs": "https://github.com/albertuxo085/kitchen/issues",
+  "author": "albertuxo085, based on itch by the itch.io team",
   "contributors": [
     {
       "name": "Amos Wenger",

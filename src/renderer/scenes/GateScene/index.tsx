@@ -5,6 +5,7 @@ import { useAppSelector } from "renderer/hooks/redux";
 import BlockingOperation from "renderer/scenes/GateScene/BlockingOperation";
 import LoginScreen from "renderer/scenes/GateScene/LoginScreen";
 import LogoIndicator from "renderer/scenes/GateScene/LogoIndicator";
+import { T } from "renderer/t";
 import styles from "renderer/scenes/GateScene/GateScene.module.css";
 
 const GateScene = () => {
@@ -30,6 +31,7 @@ const GateScene = () => {
         )}
       </section>
       <Filler />
+      <footer className={styles.unofficial}>{T(["login.unofficial"])}</footer>
     </div>
   );
 };

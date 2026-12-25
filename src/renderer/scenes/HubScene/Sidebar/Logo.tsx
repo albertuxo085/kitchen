@@ -5,7 +5,7 @@ import { useAppDispatch, useAppSelector } from "renderer/hooks/redux";
 import modals from "renderer/modals";
 import { ambientWind } from "common/util/navigation";
 import { isSecretClick } from "common/helpers/secret-click";
-import appWhiteLogo from "static/images/logos/app-white.svg";
+import appWhiteLogo from "static/images/logos/kitchen.svg";
 import shared from "renderer/shared.module.css";
 import styles from "./Logo.module.css";
 

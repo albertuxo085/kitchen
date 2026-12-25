@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { StoreGame } from "common/ipc";
 import { parseSearchPage, rankGames } from "main/net/search-games";
 
-const cell = `<div class="game_cell has_cover" data-game_id="12"><div class="game_thumb"><a href="https://a.itch.io/b" class="thumb_link game_link"><img data-lazy_src="https://img.itch.zone/x.png"/></a></div><div class="game_title"><a data-action="game_grid" class="title game_link" href="https://a.itch.io/b">Salt &amp; Sea&#039;s</a><div class="price_tag meta_tag"><div class="price_value">$2</div></div></div><div class="game_text" title="x">Short</div><div class="game_author"><a href="https://a.itch.io">Ana</a></div><div class="game_platform"><span class="icon icon-windows8"></span></div></div>`;
+const cell = `<div class="game_cell has_cover" data-game_id="12"><div class="game_thumb"><a href="https://a.itch.io/b" class="thumb_link game_link"><img data-lazy_src="https://img.itch.zone/x.png"/></a></div><div class="game_title"><a data-action="game_grid" class="title game_link" href="https://a.itch.io/b">Salt &amp; Sea&#039;s</a><div class="price_tag meta_tag"><div class="price_value">$2</div></div></div><div class="game_text" title="x">Short</div><div class="game_author"><a href="https://a.itch.io">Ana</a><span class="verified"><span>Verified Account</span></span></div><div class="game_platform"><span class="icon icon-windows8"></span></div></div>`;
 
 test("reads the website's search results", () => {
   const free = cell

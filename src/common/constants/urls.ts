@@ -6,6 +6,7 @@ const itchio =
   originalItchio;
 const manual = "https://itch.io/docs/itch";
 const itchRepo = "https://github.com/itchio/itch";
+const appRepo = "https://github.com/albertuxo085/kitchen";
 const butlerRepo = "https://github.com/itchio/butler";
 const itchSetupRepo = "https://github.com/itchio/itch-setup";
 
@@ -32,12 +33,15 @@ export function isItchioOrigin(url: string): boolean {
 }
 
 export default {
+  /** this fork */
+  appRepo,
+  /** what it is based on */
   itchRepo,
   butlerRepo,
   itchSetupRepo,
   originalItchio,
   itchio,
-  appHomepage: "https://itch.io/app",
+  appHomepage: appRepo,
   itchTranslationPlatform: "https://weblate.itch.zone",
   brothRepo: "https://broth.itch.zone",
   manual,
@@ -50,7 +54,7 @@ export default {
   myCollections: `${itchio}/my-collections`,
   sandboxDocs: `${manual}/using/sandbox.html`,
   proxyDocs: `${manual}/using/proxy.html`,
-  releasesPage: `${itchRepo}/releases`,
+  releasesPage: `${appRepo}/releases`,
   butlerReleasesPage: `${butlerRepo}/releases`,
   itchSetupReleasesPage: `${itchSetupRepo}/releases`,
   installingOnLinux: `${manual}/installing/linux/`,

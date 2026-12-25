@@ -109,7 +109,7 @@ function resolveContext(requestedUserId?: string | null): SteamContext {
 // in DevkitGameID, a Steam schema field verified to survive Steam's
 // rewrite-on-exit (an invented key would be dropped); every entry we
 // write sets it.
-const markerRe = /(?:itch|kitch):\/\/install\?game_id=(\d+)/;
+const markerRe = /(?:itch|kitch|kitchen):\/\/install\?game_id=(\d+)/;
 const devkitRe = /^itch-game-(\d+)$/;
 const runnerRe = /--run-game/;
 const runnerProfileRe = /--profile-id"?\s+"?(\d+)/;

@@ -5,11 +5,10 @@ import LoadingCircle from "renderer/basics/LoadingCircle";
 import { useAppDispatch, useAppSelector } from "renderer/hooks/redux";
 import { useTab } from "renderer/hooks/useTab";
 import { MeatProps } from "renderer/scenes/HubScene/Meats/types";
-import { T, _ } from "renderer/t";
+import { T } from "renderer/t";
 import BrowserBar from "renderer/pages/BrowserPage/BrowserBar";
 import Page from "renderer/pages/common/Page";
 import { actions } from "common/actions";
-import modals from "renderer/modals";
 
 import CrashyPage from "renderer/pages/CrashyPage";
 import CavePage from "renderer/pages/CavePage";
@@ -47,19 +46,7 @@ const MeatError = ({ url, error, info, loading, onReload }: MeatErrorProps) => {
   const dispatch = useAppDispatch();
 
   const onReportIssue = () => {
-    dispatch(
-      actions.openModal(
-        modals.sendFeedback.make({
-          wind: "root",
-          title: _("prompt.show_error.generic_message"),
-          widgetParams: {
-            log: `While rendering ${url}, caught:\n${
-              error && error.stack ? error.stack : String(error)
-            }`,
-          },
-        })
-      )
-    );
+    dispatch(actions.sendFeedback({}));
   };
 
   return (

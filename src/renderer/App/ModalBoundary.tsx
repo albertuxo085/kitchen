@@ -5,8 +5,7 @@ import React, { useEffect, useRef } from "react";
 import Button from "renderer/basics/Button";
 import Filler from "renderer/basics/Filler";
 import { useAppDispatch } from "renderer/hooks/redux";
-import modals from "renderer/modals";
-import { T, _ } from "renderer/t";
+import { T } from "renderer/t";
 import styles from "./Modals.module.css";
 
 const errorText = (error: any): string => String(error?.stack || error);
@@ -31,19 +30,7 @@ const ModalError = ({ modal, error }: ModalErrorProps) => {
   };
 
   const onReportIssue = () => {
-    dispatch(
-      actions.openModal(
-        modals.sendFeedback.make({
-          wind: ambientWind(),
-          title: _("prompt.show_error.generic_message"),
-          widgetParams: {
-            log: `While rendering the ${
-              modal.widget ?? "plain"
-            } modal, caught:\n${errorText(error)}`,
-          },
-        })
-      )
-    );
+    dispatch(actions.sendFeedback({}));
   };
 
   return (

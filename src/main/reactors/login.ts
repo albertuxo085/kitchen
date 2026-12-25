@@ -138,7 +138,8 @@ export default function (watcher: Watcher) {
     params.append("code_challenge", codeChallenge);
     params.append("code_challenge_method", "S256");
     if (env.appName !== "itch") {
-      params.append("app_name", env.appName);
+      // the only other name itch.io is known to accept
+      params.append("app_name", "kitch");
     }
 
     const loginUrl = `${urls.itchio}/user/oauth?${params.toString()}`;

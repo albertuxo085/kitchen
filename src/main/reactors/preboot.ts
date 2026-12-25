@@ -11,6 +11,7 @@ import loadPreferences from "main/reactors/preboot/load-preferences";
 import { applyProxySettings } from "main/reactors/proxy";
 import { itchPlatform } from "common/os/platform";
 import { arch } from "main/os/arch";
+import { installerLanguage } from "main/util/installer-language";
 import * as path from "path";
 import * as fs from "fs";
 
@@ -46,8 +47,7 @@ export function resolveWindowsLauncherPath(appName: string): string | null {
 }
 
 function registerUrlProtocols(appName: string) {
-  const protocols =
-    appName === "kitch" ? ["kitchio", "kitch"] : ["itchio", "itch"];
+  const protocols = appName === "kitchen" ? ["kitchen"] : ["itchio", "itch"];
 
   if (process.platform === "win32") {
     // Registering without an explicit path points the protocol at
@@ -92,7 +92,7 @@ export default function (watcher: Watcher) {
         macos: process.platform === "darwin",
         windows: process.platform === "win32",
         linux: process.platform === "linux",
-        sniffedLanguage: app.getLocale(),
+        sniffedLanguage: installerLanguage() || app.getLocale(),
         homePath: app.getPath("home"),
         userDataPath: app.getPath("userData"),
         quitting: false,
@@ -150,7 +150,7 @@ export default function (watcher: Watcher) {
 
       if (
         (env.production && env.appName === "itch") ||
-        env.appName === "kitch"
+        env.appName === "kitchen"
       ) {
         try {
           registerUrlProtocols(env.appName);

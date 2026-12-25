@@ -67,7 +67,7 @@ export function reportIssue(opts: ReportIssueOpts) {
   const log = opts.log;
   let body = opts.body || "";
   let type = opts.type || "Issue";
-  const repo = opts.repo || urls.itchRepo;
+  const repo = opts.repo || urls.appRepo;
   const before = opts.before || "";
 
   if (typeof log !== "undefined") {

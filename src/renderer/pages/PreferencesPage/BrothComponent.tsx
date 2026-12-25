@@ -13,7 +13,7 @@ import { T } from "renderer/t";
 
 const releasesPages: Record<string, string> = {
   itch: urls.releasesPage,
-  kitch: urls.releasesPage,
+  kitchen: urls.releasesPage,
   butler: urls.butlerReleasesPage,
   "itch-setup": urls.itchSetupReleasesPage,
 };

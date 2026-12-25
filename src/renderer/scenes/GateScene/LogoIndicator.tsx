@@ -3,7 +3,7 @@ import { useAppSelector } from "renderer/hooks/redux";
 import Vivus from "vivus";
 import styles from "renderer/scenes/GateScene/LogoIndicator.module.css";
 
-import appWhiteContour from "static/images/logos/app-white-contour.svg";
+import appWhiteContour from "static/images/logos/kitchen-contour.svg";
 
 const LogoIndicator = () => {
   const progress = useAppSelector((rs) => {

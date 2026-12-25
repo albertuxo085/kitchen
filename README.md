@@ -1,234 +1,98 @@
-# itch
+<p align="center"><img src="docs/icon.png" width="128" alt=""></p>
 
-![MIT licensed](https://img.shields.io/badge/license-MIT-blue.svg)
-![Built with love](https://img.shields.io/badge/built%20with-%E2%9D%A4-FF8080.svg)
-[![build](https://github.com/itchio/itch/actions/workflows/build.yml/badge.svg)](https://github.com/itchio/itch/actions/workflows/build.yml)
-[![Translation status](https://weblate.itch.zone/widgets/itchio/-/itch/svg-badge.svg)](https://weblate.itch.zone/engage/itchio/?utm_source=widget)
+<h1 align="center">Kitchen</h1>
 
-The goal of this project is to give you a desktop application that you can
-download and run games from [itch.io](http://itch.io) with. Additionally you
-should be able to update games and get notified when games are updated. The
-goal is not to replace the itch.io website.
+<p align="center">
+An unofficial fork of the <a href="https://github.com/itchio/itch">itch.io desktop app</a><br>
+that finds every game and installs the ones hosted elsewhere.
+</p>
 
-## Screenshots
+<p align="center"><a href="README.es.md">Leer en español</a></p>
 
-![](https://static.itch.io/images/app/collections@1x.png)
+> **Kitchen is not made, endorsed or supported by itch.io.** Please don't report
+> its bugs to them: [open an issue here](https://github.com/albertuxo085/kitchen/issues)
+> instead. If you don't need the extras below, use
+> [the official app](https://itch.io/app).
 
-![](https://static.itch.io/images/app/gamepage@1x.png)
+## What it adds
 
-![](https://static.itch.io/images/app/install@1x.png)
+- **External downloads.** Some developers host their files on Google Drive,
+  Mega, MediaFire and similar sites, which the official app can't install.
+  Kitchen installs them into your library like any other game.
+- **A store search.** It covers all of itch.io instead of just your library,
+  with filters for Windows, free and adult games. You can also paste a link to
+  a game.
 
-## Downloads
+Everything else works as in the official app, and both can be installed side
+by side.
 
-You can download it from <https://itch.io/app>, see [Installing the app](https://itch.io/docs/itch/installing/) for
-detailed instructions.
+## How external downloads work
 
-If you'd like to develop the app instead, read the [Getting Started][developing] page of the developer guide.
+Pick the external file in the usual install dialog. Then:
 
-[developing]: https://itch.io/docs/itch/developing/getting-started.html
+- **Single files on Mega** are downloaded directly and their integrity is
+  checked.
+- **Any other site** opens in a window of its own, where *you* press the
+  download button. Kitchen picks up the file from there, unpacks it and adds the
+  game to your library. It doesn't get around captchas, waiting times or quotas.
 
-## Development Quick Start
+| Host | Status |
+| --- | --- |
+| Google Drive | Tested with a real game, from download to launch |
+| Mega, MediaFire, Gofile | The page opens in the app; full installs not tested yet |
+| Others | Should work if the page offers a regular download |
+
+Good to know:
+
+- Only free games are supported.
+- itch.io has no control over files hosted elsewhere. Install them only if you
+  trust the developer.
+- These games don't update by themselves: install the new version when it's out.
+
+## Install
+
+Windows 10 or 11, 64-bit. Get the installer from
+[Releases](https://github.com/albertuxo085/kitchen/releases). It needs no
+administrator rights. It isn't signed, so Windows may show a warning.
+
+The installer offers 35 languages, and the app starts in the one you pick; you can
+change it later in Preferences. Whatever isn't translated yet appears in English.
+
+Kitchen doesn't update itself. To update, run the newer installer; your games and
+your session are kept.
+
+Known limitations:
+
+- After logging in on the browser, itch.io may try to open the official app
+  instead. If so, copy the code shown on the page into Kitchen.
+- Steam shortcuts only work in "direct" mode.
+- The code still supports Linux and macOS, but only Windows has been tested.
+
+## Build it yourself
+
+You need Node.js 24 and, for the installer, Git Bash on Windows.
 
 ```bash
-# Install dependencies
 npm install
-
-# Start the app in development mode (watches for changes and rebuilds)
-npm start
-
-# Type check the project
-npm run ts-check
-
-# Build assets
-npm run compile
-
-# Use a local/development version of butler instead of the bundled one
-BROTH_USE_LOCAL=butler npm start
+npm start            # development version
+npm run ts-check     # types
+npm test             # unit tests
+node release/windows-installer/build.mjs
 ```
 
-## App Architecture
+The installer ends up in `artifacts/installer`. The app's architecture is
+described in [the original README](https://github.com/itchio/itch#app-architecture).
+What this fork adds is mostly in:
 
-The itch desktop app consists of three components working together:
+- `src/main/external/` and `src/main/reactors/tasks/install-external.ts`
+- `src/main/net/search-games.ts` and `src/renderer/pages/SearchPage/`
+- `release/windows-installer/`
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    itch (Electron App)                      │
-│  ┌─────────────────────┐    ┌────────────────────────────┐  │
-│  │   Main Process      │    │   Renderer Process         │  │
-│  │   (Node.js)         │◄──►│   (React)                  │  │
-│  │                     │    │                            │  │
-│  │ • State (Redux)     │    │ • UI components            │  │
-│  │ • Reactors          │    │ • User interactions        │  │
-│  │ • Process mgmt      │    │ • State display            │  │
-│  └──────────┬──────────┘    └────────────────────────────┘  │
-└─────────────┼───────────────────────────────────────────────┘
-              │ TCP/RPC
-              ▼
-┌─────────────────────────────┐   ┌───────────────────────────┐
-│         butler              │   │       itch-setup          │
-│       (Go daemon)           │   │     (Go executable)       │
-│                             │   │                           │
-│ • Game downloads/installs   │   │ • App installation        │
-│ • Launch management         │   │ • Self-updates            │
-│ • SQLite database           │   │                           │
-└─────────────────────────────┘   └───────────────────────────┘
-              ▲                              ▲
-              └──────── broth.itch.zone ─────┘
-                    (binary distribution)
-```
+## Credits and license
 
-### itch (This Repository)
+Kitchen is built on the work of the itch.io team and the contributors to
+[itch](https://github.com/itchio/itch) and
+[butler](https://github.com/itchio/butler), the tool that installs and launches
+the games. If you like it, support the developers whose games you play.
 
-An Electron app with a multi-process architecture:
-
-- **Main Process**: Handles state management (Redux), business logic, and coordination with butler/itch-setup. Uses a "reactor" pattern to handle side effects from Redux actions.
-- **Renderer Process**: React-based UI with state synchronized from the main process via electron-redux.
-
-### butler
-
-A Go daemon ([itchio/butler](https://github.com/itchio/butler)) that handles all game operations:
-
-- Downloads, installs, updates, and launches games
-- Maintains a SQLite database for installation data
-- Communicates with itch via TCP-based RPC
-- Spawned as a child process, tied to itch's lifecycle
-
-### itch-setup
-
-A Go executable ([itchio/itch-setup](https://github.com/itchio/itch-setup)) for installation and updates:
-
-- Handles initial app installation on all platforms
-- Manages self-update checks and restarts
-
-### Version Management (broth)
-
-The itch app automatically manages butler and itch-setup versions through the
-"broth" system. Broth is a service we run that proxies over the itch.io API to
-provide fixed download URLs for binaries & assets related to the itch app.
-
-**Remote Distribution:**
-- Binaries are hosted at `https://broth.itch.zone/{package}/{platform}/{version}`
-- Platform format: `{os}-{arch}` (e.g., `linux-amd64`, `darwin-arm64`, `windows-386`)
-
-**Local Storage** (eg. `~/.config/itch/broth/` on Linux):
-```
-broth/
-├── butler/
-│   ├── versions/{version-hash}/butler    # Extracted binary
-│   ├── downloads/                        # Temporary during download
-│   └── .chosen-version                   # Currently active version
-└── itch-setup/
-    └── [same structure]
-```
-
-**Version Selection:**
-- Uses semver constraints defined in `src/main/broth/formulas.ts`:
-  - butler: `^15.20.0`
-  - itch-setup: `^1.8.0`
-- Fetches `/versions` endpoint and picks the newest version satisfying the constraint
-- Canary builds use `-head` channels with no constraints (always latest)
-
-**Upgrade Flow:**
-1. On startup, validates `.chosen-version` against installed marker
-2. If app version changed since last run, checks for new component versions
-3. Downloads zip, extracts with CRC32 verification, runs sanity check
-4. Updates `.chosen-version` and cleans up old versions
-
-**Development Override:**
-```bash
-# Use locally-built butler instead of managed version
-BROTH_USE_LOCAL=butler npm start
-```
-
-Key source files: `src/main/broth/package.ts`, `src/main/broth/formulas.ts`, `src/main/broth/manager.ts`
-
-### butlerd Bindings
-
-The itch app communicates with butler via a JSON-RPC 2.0 protocol called **butlerd**. The TypeScript type definitions for all RPC requests, notifications, and data types live in `src/common/butlerd/messages.ts`. This file is autogenerated from Go type definitions in the butler repository using a tool called **generous**.
-
-The generated code depends on the [`@itchio/butlerd`](https://github.com/itchio/node-butlerd) npm package, which provides the runtime for communicating with the butler daemon (launching it, connecting over TCP, and sending/receiving JSON-RPC messages). The generated `messages.ts` imports `createRequest` and `createNotification` helpers from this package.
-
-To regenerate the bindings after changes to butler's API:
-
-```bash
-# Requires the butler repo checked out as a sibling directory (../butler)
-npm run sync-butler
-```
-
-This runs the **generous** tool (`butler/butlerd/generous/`) in `ts` mode, which parses Go structs and their comment annotations (e.g. `@name`, `@category`, `@caller`) to produce TypeScript interfaces, enums, and request/notification helpers. The generated `messages.ts` should be committed to this repo. See the butler repo's README for more on the generous tool and regenerating butler-side generated files.
-
-See <https://itchio.github.io/butler/butlerd/> for the butlerd API documentation.
-
-## kitch vs. itch
-
-The codebase supports two app variants: **itch** (stable) and **kitch** (canary). They can be installed side-by-side and are distinguished by the git tag used at build time — a tag ending in `-canary` (e.g. `v0.1.2-canary`) produces kitch, anything else produces itch. The development version of the app (started with `npm start`) will run in kitch mode.
-
-### How the variant is determined
-
-- **At build time**: `release/common.js` inspects the git tag. A `-canary` suffix selects kitch; otherwise itch. The `name` field in `package.json` is `"kitch"` by default, so **local development always runs as kitch**. During production packaging, the name is overwritten to `"itch"` for non-canary builds.
-- **At runtime**: `src/main/env.ts` calls `app.getName()` (which returns the `name` from `package.json`) to set `env.isCanary`, `env.appName`, and `env.channel`.
-
-### Key differences
-
-| Area | itch (stable) | kitch (canary) |
-|------|--------------|----------------|
-| URL protocols | `itchio://`, `itch://` (production only) | `kitchio://`, `kitch://` |
-| Broth channels | Regular (e.g. `darwin-amd64`) | `-head` suffix (e.g. `darwin-amd64-head`) |
-| Semver constraints | butler `^15.20.0`, itch-setup `^1.8.0` | None (always latest) |
-| macOS bundle ID | `io.itch.mac` | `io.kitch.mac` |
-| Tray/window icons | `src/static/images/tray/itch.png`, `src/static/images/window/itch/` | `src/static/images/tray/kitch.png`, `src/static/images/window/kitch/` |
-| Binary/artifact name | `itch` | `kitch` |
-
-## Integration Tests
-
-The project includes integration tests that use ChromeDriver to control the Electron app and test user flows like logging in, installing games, and navigating the UI.
-
-### Requirements
-
-- **Go**: The test runner is written in Go and must be compiled before running
-- **Desktop environment**: Tests require a display (on Linux CI, `xvfb` is used)
-- **itch.io API key**: Tests authenticate using an API key from a specific test account
-
-### ChromeDriver Version
-
-The integration tests download a specific ChromeDriver version that must match the Electron version used by the app. If you update the Electron version in `package.json`, you must also update `integration-tests/versions.go` to match:
-
-```go
-const electronVersion = "44.11.5"  // Must match package.json electron version
-const chromeDriverVersionString = "ChromeDriver 152.0.7977.169"  // Chrome version for that Electron
-```
-
-To find the correct Chrome version for an Electron release, check the [Electron Releases](https://releases.electronjs.org/) page.
-
-### Running the Tests
-
-```bash
-# Set the API key for the test account (itch-test-account)
-export ITCH_TEST_ACCOUNT_API_KEY="your-api-key"
-
-# Run integration tests against a packaged build
-npm run integration-tests
-
-# Run against the development version (faster iteration, no packaging step)
-node release/test.js --test-dev
-
-# Run fresh (clear cached chromedriver and test artifacts)
-rm -rf integration-tests/.chromedriver integration-tests/tmp integration-tests/screenshots
-node release/test.js --test-dev
-```
-
-The `--test-dev` flag runs tests against the development version of the app instead of requiring a packaged production build. This is useful for faster iteration during development.
-
-## License
-
-itch is released under the MIT License, see the [LICENSE][] file for details.
-
-[LICENSE]: LICENSE
-
-## Other relevant projects
-
-Here are some other apps people have started:
-
-### Android
-* [Mitch](https://gardenapple.itch.io/mitch)
-
+[MIT License](LICENSE). "itch.io" and its logo belong to itch corp.

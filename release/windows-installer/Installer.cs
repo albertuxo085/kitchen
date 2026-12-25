@@ -4,13 +4,14 @@
 // (C# 5 syntax only): once with the UNINSTALLER symbol, and once with the app
 // embedded as a zip resource.
 //
-// Never touches the app's data (%APPDATA%\kitch): library, saved logins and
+// Never touches the app's data (%APPDATA%\kitchen): library, saved logins and
 // installed games survive upgrades and uninstalls.
 
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
+using System.Globalization;
 using System.IO;
 using System.IO.Compression;
 using System.Reflection;
@@ -20,22 +21,25 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("kitch")]
-[assembly: AssemblyProduct("kitch")]
-[assembly: AssemblyDescription("kitch (modificación no oficial de itch)")]
+[assembly: AssemblyTitle("Kitchen")]
+[assembly: AssemblyProduct("Kitchen")]
+[assembly: AssemblyDescription("Kitchen, an unofficial app for itch.io")]
 
 static class App
 {
-    public const string Name = "kitch";
-    public const string Title = "kitch (versión no oficial)";
-    public const string Exe = "kitch.exe";
-    public const string Uninstaller = "desinstalar.exe";
+    public const string Name = "Kitchen";
+    public const string Title = "Kitchen (unofficial itch.io app)";
+    public const string Exe = "kitchen.exe";
+    public const string Uninstaller = "uninstall.exe";
     // Lists every file we installed, so that upgrading and uninstalling only
     // ever delete our own files.
     public const string Manifest = "installed-files.txt";
-    public const string AppUserModelId = "io.itch.kitch";
+    // The app starts in the language chosen here, unless its preferences say
+    // otherwise. Read by src/main/util/installer-language.ts
+    public const string LanguageFile = "language.txt";
+    public const string AppUserModelId = "io.github.albertuxo085.kitchen";
     public const string UninstallKey =
-        @"Software\Microsoft\Windows\CurrentVersion\Uninstall\kitch-external";
+        @"Software\Microsoft\Windows\CurrentVersion\Uninstall\Kitchen";
     public const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
 
     public static string DefaultDir
@@ -152,6 +156,93 @@ static class App
     }
 }
 
+// Everything the user reads comes from strings.ini
+static class Texts
+{
+    static readonly Dictionary<string, Dictionary<string, string>> all = Load();
+    public static string Language = Detect();
+
+    public static bool RightToLeft
+    {
+        get { return Language == "ar" || Language == "fa" || Language == "he"; }
+    }
+
+    public static string Get(string key)
+    {
+        string text;
+        return all[Language].TryGetValue(key, out text) ? text : all["en"][key];
+    }
+
+    public static IEnumerable<string> Languages
+    {
+        get { return all.Keys; }
+    }
+
+    public static string NameOf(string language)
+    {
+        return all[language]["name"];
+    }
+
+    public static bool Use(string language)
+    {
+        if (language == null || !all.ContainsKey(language)) return false;
+        Language = language;
+        return true;
+    }
+
+    // The language chosen when the app in this folder was installed
+    public static void UseInstalled(string dir)
+    {
+        string file = Path.Combine(dir, App.LanguageFile);
+        if (File.Exists(file)) Use(File.ReadAllText(file).Trim());
+    }
+
+    static string Detect()
+    {
+        CultureInfo culture = CultureInfo.CurrentUICulture;
+        string two = culture.TwoLetterISOLanguageName;
+        if (two == "pt") return culture.Name == "pt-BR" ? "pt_BR" : "pt_PT";
+        if (two == "id") return "in";
+        if (two == "no" || two == "nn") return "nb";
+        return all.ContainsKey(two) ? two : "en";
+    }
+
+    static Dictionary<string, Dictionary<string, string>> Load()
+    {
+        var result = new Dictionary<string, Dictionary<string, string>>();
+        Dictionary<string, string> section = null;
+        using (Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("strings.ini"))
+        using (var reader = new StreamReader(stream, Encoding.UTF8))
+        {
+            string line;
+            while ((line = reader.ReadLine()) != null)
+            {
+                int equals = line.IndexOf('=');
+                if (line.StartsWith("["))
+                {
+                    section = new Dictionary<string, string>();
+                    result.Add(line.Trim('[', ']', ' '), section);
+                }
+                else if (equals > 0 && !line.StartsWith(";"))
+                {
+                    section.Add(line.Substring(0, equals), line.Substring(equals + 1));
+                }
+            }
+        }
+        return result;
+    }
+}
+
+static class Message
+{
+    public static DialogResult Show(string text, MessageBoxButtons buttons, MessageBoxIcon icon)
+    {
+        return MessageBox.Show(
+            text, App.Title, buttons, icon, MessageBoxDefaultButton.Button1,
+            Texts.RightToLeft ? MessageBoxOptions.RtlReading | MessageBoxOptions.RightAlign : 0);
+    }
+}
+
 class Options
 {
     public string Dir = App.DefaultDir;
@@ -169,7 +260,8 @@ class Options
             else if (args[i] == "--files-only") o.FilesOnly = true;
             else if (args[i] == "--from-temp") o.FromTemp = true;
             else if (args[i] == "--dir" && i + 1 < args.Length) o.Dir = Path.GetFullPath(args[++i]);
-            else throw new ArgumentException("Opción desconocida: " + args[i]);
+            else if (args[i] == "--lang" && i + 1 < args.Length && Texts.Use(args[i + 1])) i++;
+            else throw new ArgumentException("Unknown option: " + args[i]);
         }
         return o;
     }
@@ -193,29 +285,29 @@ static class Program
             if (!o.FromTemp)
             {
                 string dir = Path.GetDirectoryName(self);
+                Texts.UseInstalled(dir);
                 if (!File.Exists(Path.Combine(dir, App.Manifest)))
                 {
-                    throw new Exception("No encuentro la lista de archivos instalados en " + dir);
+                    throw new Exception("Missing " + Path.Combine(dir, App.Manifest));
                 }
                 if (App.IsRunning(dir))
                 {
-                    throw new Exception("kitch está abierta. Ciérrala del todo y vuelve a intentarlo.");
+                    throw new Exception(Texts.Get("running"));
                 }
-                if (!silent && MessageBox.Show(
-                    "¿Quieres desinstalar kitch?\n\nTus juegos instalados, tu sesión y tus " +
-                    "ajustes no se borran.",
-                    App.Title, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                if (!silent && Message.Show(
+                    Texts.Get("uninstall") + "\n\n" + Texts.Get("keeps"),
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
                 {
                     return 1;
                 }
                 // A running program can't delete itself: continue from a copy.
                 string copy = Path.Combine(
-                    Path.GetTempPath(), "kitch-uninstall-" + Guid.NewGuid().ToString("N") + ".exe");
+                    Path.GetTempPath(), "kitchen-uninstall-" + Guid.NewGuid().ToString("N") + ".exe");
                 File.Copy(self, copy);
                 Process.Start(new ProcessStartInfo
                 {
                     FileName = copy,
-                    Arguments = "--from-temp --dir \"" + dir + "\"" +
+                    Arguments = "--from-temp --lang " + Texts.Language + " --dir \"" + dir + "\"" +
                         (o.Silent ? " --silent" : "") + (o.FilesOnly ? " --files-only" : ""),
                     UseShellExecute = false,
                     WorkingDirectory = Path.GetTempPath(),
@@ -233,17 +325,17 @@ static class Program
             }
             if (!silent)
             {
-                MessageBox.Show(
-                    "kitch se ha desinstalado." + (Directory.Exists(o.Dir)
-                        ? "\n\nHe dejado los archivos que no eran de kitch en:\n" + o.Dir : ""),
-                    App.Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                Message.Show(
+                    Texts.Get("uninstalled") + (Directory.Exists(o.Dir)
+                        ? "\n\n" + Texts.Get("leftovers") + "\n" + o.Dir : ""),
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             return 0;
         }
         catch (Exception e)
         {
             if (silent) Console.Error.WriteLine(e);
-            else MessageBox.Show(e.Message, App.Title, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            else Message.Show(e.Message, MessageBoxButtons.OK, MessageBoxIcon.Error);
             return 2;
         }
     }
@@ -295,7 +387,7 @@ static class Program
         catch (Exception e)
         {
             if (silent) Console.Error.WriteLine(e);
-            else MessageBox.Show(e.Message, App.Title, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            else Message.Show(e.Message, MessageBoxButtons.OK, MessageBoxIcon.Error);
             return 2;
         }
     }
@@ -305,12 +397,12 @@ static class Program
         string dir = o.Dir;
         if (App.IsRunning(dir))
         {
-            throw new Exception("kitch está abierta. Ciérrala del todo y vuelve a intentarlo.");
+            throw new Exception(Texts.Get("running"));
         }
         if (Directory.Exists(dir) && Directory.GetFileSystemEntries(dir).Length > 0 &&
             !File.Exists(Path.Combine(dir, App.Manifest)))
         {
-            throw new Exception("La carpeta ya existe y contiene otras cosas:\n" + dir);
+            throw new Exception(Texts.Get("foreign") + "\n" + dir);
         }
 
         // Unpack next to the final folder first, so that running out of disk
@@ -319,6 +411,8 @@ static class Program
         try
         {
             List<string> files = Extract(staging, progress);
+            File.WriteAllText(Path.Combine(staging, App.LanguageFile), Texts.Language);
+            files.Add(App.LanguageFile);
             var keep = new HashSet<string>(files, StringComparer.OrdinalIgnoreCase);
 
             if (Directory.Exists(dir)) App.RemoveInstalledFiles(dir, keep);
@@ -360,7 +454,7 @@ static class Program
                 if (relative.StartsWith(".\\")) relative = relative.Substring(2);
                 if (relative.Length == 0 || relative.EndsWith("\\")) continue;
                 string target = Path.GetFullPath(Path.Combine(staging, relative));
-                if (!App.IsInside(target, staging)) throw new Exception("Instalador dañado");
+                if (!App.IsInside(target, staging)) throw new Exception(Texts.Get("damaged"));
                 Directory.CreateDirectory(Path.GetDirectoryName(target));
                 entry.ExtractToFile(target);
                 files.Add(relative);
@@ -368,7 +462,7 @@ static class Program
                 if (progress != null) progress((int)(done * 100 / total));
             }
         }
-        if (!File.Exists(Path.Combine(staging, App.Exe))) throw new Exception("Instalador dañado");
+        if (!File.Exists(Path.Combine(staging, App.Exe))) throw new Exception(Texts.Get("damaged"));
         return files;
     }
 
@@ -399,6 +493,7 @@ class InstallForm : Form
 {
     public bool Installed;
     readonly Options options;
+    readonly ComboBox languages = new ComboBox();
     readonly Label text = new Label();
     readonly CheckBox desktop = new CheckBox();
     readonly ProgressBar bar = new ProgressBar();
@@ -408,7 +503,7 @@ class InstallForm : Form
     public InstallForm(Options o)
     {
         options = o;
-        Text = "Instalar " + App.Title;
+        Text = App.Title;
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         Font = new Font("Segoe UI", 10f);
         AutoScaleDimensions = new SizeF(96f, 96f);
@@ -416,22 +511,43 @@ class InstallForm : Form
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
         StartPosition = FormStartPosition.CenterScreen;
-        ClientSize = new Size(480, 270);
+        ClientSize = new Size(480, 320);
 
-        text.SetBounds(24, 20, 432, 136);
-        text.Text = "Se instalará kitch, una modificación no oficial de itch con buscador y " +
-            "descargas externas. Tu itch original no se toca.\n\n" + o.Dir;
-        desktop.SetBounds(24, 164, 432, 26);
-        desktop.Text = "Crear un acceso directo en el escritorio";
+        languages.SetBounds(276, 20, 180, 28);
+        languages.DropDownStyle = ComboBoxStyle.DropDownList;
+        var codes = new List<string>(Texts.Languages);
+        codes.Sort((a, b) => string.Compare(
+            Texts.NameOf(a), Texts.NameOf(b), StringComparison.InvariantCultureIgnoreCase));
+        foreach (string code in codes) languages.Items.Add(Texts.NameOf(code));
+        languages.SelectedIndex = codes.IndexOf(Texts.Language);
+        languages.SelectedIndexChanged += (s, e) =>
+        {
+            Texts.Use(codes[languages.SelectedIndex]);
+            Translate();
+        };
+        text.SetBounds(24, 62, 432, 150);
+        desktop.SetBounds(24, 218, 432, 26);
         desktop.Checked = true;
-        bar.SetBounds(24, 168, 432, 18);
+        bar.SetBounds(24, 222, 432, 18);
         bar.Visible = false;
-        action.SetBounds(336, 216, 120, 34);
-        action.Text = "Instalar";
+        action.SetBounds(276, 266, 180, 34);
         action.Click += OnAction;
         AcceptButton = action;
-        Controls.AddRange(new Control[] { text, desktop, bar, action });
+        Controls.AddRange(new Control[] { languages, text, desktop, bar, action });
+        Translate();
         FormClosing += (s, e) => { if (busy) e.Cancel = true; };
+    }
+
+    void Translate()
+    {
+        // only the texts are mirrored: the layout has nothing to swap
+        RightToLeft direction = Texts.RightToLeft ? RightToLeft.Yes : RightToLeft.No;
+        text.RightToLeft = desktop.RightToLeft = direction;
+        text.Text = Installed
+            ? Texts.Get("done")
+            : Texts.Get("intro") + "\n\n\u200e" + options.Dir;
+        desktop.Text = Texts.Get("desktop");
+        action.Text = Texts.Get(Installed ? "open" : "install");
     }
 
     void OnAction(object sender, EventArgs e)
@@ -451,6 +567,7 @@ class InstallForm : Form
         busy = true;
         action.Enabled = false;
         desktop.Visible = false;
+        languages.Enabled = false;
         bar.Visible = true;
         bool wantsDesktop = desktop.Checked;
         var worker = new System.ComponentModel.BackgroundWorker { WorkerReportsProgress = true };
@@ -468,13 +585,13 @@ class InstallForm : Form
             if (a.Error != null)
             {
                 desktop.Visible = true;
-                MessageBox.Show(this, a.Error.Message, App.Title,
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                languages.Enabled = true;
+                Message.Show(a.Error.Message, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             Installed = true;
-            text.Text = "Listo, kitch está instalada. La encontrarás en el menú Inicio.";
-            action.Text = "Abrir kitch";
+            languages.Visible = false;
+            Translate();
         };
         worker.RunWorkerAsync();
     }

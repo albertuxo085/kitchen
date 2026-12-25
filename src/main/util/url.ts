@@ -36,7 +36,7 @@ export function subdomainToDomain(subdomain: string): string {
 // web pages always emit itch:// links regardless of which flavor is
 // running, so both flavors' protocols are accepted here; OS-level flavor
 // separation happens via setAsDefaultProtocolClient in preboot
-const handledProtocols = ["itchio:", "itch:", "kitchio:", "kitch:"];
+const handledProtocols = ["itchio:", "itch:", "kitchen:"];
 
 export function isItchioURL(s: string): boolean {
   try {

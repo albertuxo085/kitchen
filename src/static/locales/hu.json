@@ -57,7 +57,7 @@
     "login.action.show_form": "Bejelentkezés más felhasználóval",
     "login.action.show_saved_logins": "Mentett bejelentkezések",
     "login.remembered_session.last_connected": "Utoljára csatlakozva",
-    "prompt.self_update.title": "Az itch v{version} letöltése már elérhető.",
+    "prompt.self_update.title": "Az Kitchen v{version} letöltése már elérhető.",
     "prompt.self_update_ready.action.restart": "Újraindítás",
     "grid.criterion.filter": "Szűrő...",
     "grid.item.downloads_paused": "A letöltés szünetel",

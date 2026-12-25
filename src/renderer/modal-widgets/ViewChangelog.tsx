@@ -49,7 +49,7 @@ const repoConfigs: Record<RepoKey, RepoConfig> = {
   itch: {
     label: "itch",
     repoUrl: urls.itchRepo,
-    releasesUrl: urls.releasesPage,
+    releasesUrl: `${urls.itchRepo}/releases`,
   },
   butler: {
     label: "butler",

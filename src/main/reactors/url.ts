@@ -104,19 +104,12 @@ export default function (watcher: Watcher) {
     );
   });
 
+  // The original app uploads a report for itch's own team, who shouldn't
+  // have to deal with this fork's bugs. Logs hold local paths, and issues are
+  // public, so it's up to the user to add them.
   watcher.on(actions.sendFeedback, async (store, action) => {
-    const { log } = action.payload;
-
     store.dispatch(
-      actions.openModal(
-        modals.sendFeedback.make({
-          wind: "root",
-          title: ["send_feedback.title"],
-          widgetParams: {
-            log,
-          },
-        })
-      )
+      actions.openInExternalBrowser({ url: `${urls.appRepo}/issues/new` })
     );
   });
 }

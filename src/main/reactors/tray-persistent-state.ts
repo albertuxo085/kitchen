@@ -3,6 +3,7 @@ import { Tray, nativeImage } from "electron";
 import { getImagePath } from "main/util/resources";
 import env from "main/env";
 import { actions } from "common/actions";
+import { APP_DISPLAY_NAME } from "common/constants/brand";
 import { release } from "os";
 import { mainLogger } from "main/logger";
 
@@ -32,7 +33,7 @@ export function getTray(store: Store): Electron.Tray {
     }
 
     tray = new Tray(iconImage);
-    tray.setToolTip(env.appName);
+    tray.setToolTip(APP_DISPLAY_NAME);
     tray.on("click", () => {
       store.dispatch(actions.focusWind({ wind: "root", toggle: true }));
     });

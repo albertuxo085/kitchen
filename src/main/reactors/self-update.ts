@@ -7,12 +7,7 @@ import { Store } from "common/types";
 import { relaunchLogPath } from "main/util/paths";
 import { Watcher } from "common/util/watcher";
 import fs from "fs";
-import {
-  ISM,
-  ISM_Progress,
-  ISM_UpdateFailed,
-  syncItchSetupLauncher,
-} from "main/broth/itch-setup";
+import { ISM, ISM_Progress, ISM_UpdateFailed } from "main/broth/itch-setup";
 import { mainLogger } from "main/logger";
 import { manager } from "main/reactors/setup";
 import ospath, { dirname } from "path";
@@ -45,9 +40,6 @@ export default function (watcher: Watcher) {
   watcher.on(actions.checkForComponentUpdates, async (store, action) => {
     rescheduleComponentsUpdate(store);
     await manager.upgrade({ logger: mainLogger });
-    if (action.payload.manual) {
-      await syncItchSetupLauncher(store, mainLogger);
-    }
   });
 
   watcher.on(actions.relaunchRequest, async (store, action) => {

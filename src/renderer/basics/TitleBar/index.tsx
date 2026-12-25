@@ -1,3 +1,4 @@
+import { APP_DISPLAY_NAME } from "common/constants/brand";
 import classNames from "classnames";
 import { actions } from "common/actions";
 import env from "renderer/env";
@@ -61,7 +62,7 @@ const TitleBar = ({ tab }: Props) => {
     if (macos) {
       label = "";
     } else {
-      label = env.appName;
+      label = APP_DISPLAY_NAME;
     }
   }
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
-  <assemblyIdentity version="1.0.0.0" name="kitch.installer"/>
+  <assemblyIdentity version="1.0.0.0" name="kitchen.installer"/>
   <!-- per-user install: without this, Windows asks for administrator rights
        just because the file name looks like an installer's -->
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">

@@ -12,7 +12,7 @@ import { actions } from "common/actions";
 import { SelfPackage } from "main/broth/self-package";
 import env from "main/env";
 
-const regularPackageNames = ["butler", "itch-setup"];
+const regularPackageNames = ["butler"];
 const packageNames = [env.appName, ...regularPackageNames];
 
 export class Manager {

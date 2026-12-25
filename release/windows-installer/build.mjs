@@ -28,12 +28,11 @@ const source = "release/windows-installer";
 const app = resolve("artifacts/windows-amd64");
 const out = resolve("artifacts/installer");
 
-// The release scripts take the version and the app name (kitch, because of
-// the suffix) from the tag that is being built
+// The release scripts take the version from the tag that is being built
 const env = {
   ...process.env,
   GITHUB_REF_TYPE: "tag",
-  GITHUB_REF_NAME: `v${version}-canary`,
+  GITHUB_REF_NAME: `v${version}`,
 };
 
 /**
@@ -50,12 +49,13 @@ function compile(target, extra) {
       "/optimize+",
       "/codepage:65001",
       `/out:${target}`,
-      `/win32icon:${resolve("release/images/kitch-icons/itch.ico")}`,
+      `/win32icon:${resolve("release/images/kitchen-icons/itch.ico")}`,
       `/win32manifest:${resolve(source, "installer.manifest")}`,
       "/r:System.IO.Compression.dll",
       "/r:System.IO.Compression.FileSystem.dll",
       "/r:System.Windows.Forms.dll",
       "/r:System.Drawing.dll",
+      `/resource:${resolve(source, "strings.ini")},strings.ini`,
       ...extra,
       resolve(source, "Installer.cs"),
     ],
@@ -72,14 +72,14 @@ if (!process.argv.includes("--skip-app")) {
     );
   }
 }
-if (!existsSync(join(app, "kitch.exe"))) {
+if (!existsSync(join(app, "kitchen.exe"))) {
   throw new Error(`No packaged app in ${app}`);
 }
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
-compile(join(app, "desinstalar.exe"), ["/define:UNINSTALLER"]);
+compile(join(app, "uninstall.exe"), ["/define:UNINSTALLER"]);
 copyFileSync("LICENSE", join(app, "LICENSE-itch.txt"));
 
 const payload = join(out, "payload.zip");
@@ -87,7 +87,7 @@ execFileSync(tar, ["-a", "-c", "-f", payload, "-C", app, "."], {
   stdio: "inherit",
 });
 
-const installer = join(out, `Instalar-kitch-${version}.exe`);
+const installer = join(out, `Kitchen-Setup-${version}.exe`);
 compile(installer, [`/resource:${payload},payload.zip`]);
 rmSync(payload);
 

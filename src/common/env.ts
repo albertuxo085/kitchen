@@ -10,7 +10,9 @@ const isDev = (app: AppLike) => {
   return isEnvSet ? getFromEnv : !app.isPackaged;
 };
 
-const isCanary = (app: AppLike) => app.getName() === "kitch";
+// Like kitch, itch's own canary: always runs the latest butler, which is the
+// one that can install externally hosted uploads.
+const isCanary = (app: AppLike) => app.getName() === "kitchen";
 
 const envName = (app: AppLike) =>
   process.env.NODE_ENV || (isDev(app) ? "development" : "production");
@@ -20,7 +22,7 @@ export default {
   envName,
   integrationTests: !!process.env.ITCH_INTEGRATION_TESTS,
   channel: (app: AppLike) => (isCanary(app) ? "canary" : "stable"),
-  appName: (app: AppLike) => (isCanary(app) ? "kitch" : "itch"),
+  appName: (app: AppLike) => (isCanary(app) ? "kitchen" : "itch"),
   development: (app: AppLike) => envName(app) === "development",
   production: (app: AppLike) => envName(app) === "production",
 };

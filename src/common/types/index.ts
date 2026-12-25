@@ -310,7 +310,7 @@ export interface ProxySettings {
 }
 
 export interface SystemState {
-  /** app name, like 'itch' or 'kitch' */
+  /** app name, like 'itch' or 'kitchen' */
   appName: string;
 
   /** version string, for example '25.0.0' */

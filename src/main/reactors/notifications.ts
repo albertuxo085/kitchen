@@ -1,4 +1,5 @@
 import { actions } from "common/actions";
+import { APP_DISPLAY_NAME } from "common/constants/brand";
 import env from "main/env";
 import { t } from "common/format/t";
 import { Watcher } from "common/util/watcher";
@@ -19,7 +20,7 @@ const DEFAULT_ICON =
 export default function (watcher: Watcher) {
   watcher.on(actions.notify, async (store, action) => {
     const {
-      title = "itch",
+      title = APP_DISPLAY_NAME,
       body,
       icon = DEFAULT_ICON,
       onClick,
