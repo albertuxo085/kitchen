@@ -409,5 +409,11 @@
     "external_install.damaged": "La elŝutita dosiero estas difektita. Provu denove.",
     "external_install.interrupted": "La elŝuto estis interrompita. Provu denove.",
     "external_install.not_a_game": "La elŝutita dosiero estas nek arkivo nek programo por Windows.",
-    "external_install.unpack_failed": "Ne eblis malpaki la elŝuton: {detail}"
+    "external_install.unpack_failed": "Ne eblis malpaki la elŝuton: {detail}",
+    "itch_import.title": "Alporti viajn ludojn de itch",
+    "itch_import.message": "Ludoj instalitaj per la oficiala aplikaĵo de itch: {count}",
+    "itch_import.detail": "Kitchen povas uzi ilin tie, kie ili estas, sen kopii aŭ reelŝuti ilin. Ambaŭ aplikaĵoj kunhavos la dosierojn: se vi malinstalas ludon en unu, ĝi malaperas ankaŭ el la alia.",
+    "itch_import.action": "Alporti ilin",
+    "itch_import.success": "Aldonitaj ludoj: {count}",
+    "itch_import.none": "Ne restas ludoj de itch por aldoni."
 }

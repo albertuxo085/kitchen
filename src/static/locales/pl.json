@@ -434,5 +434,11 @@
     "external_install.damaged": "Pobrany plik jest uszkodzony. Spróbuj ponownie.",
     "external_install.interrupted": "Pobieranie zostało przerwane. Spróbuj ponownie.",
     "external_install.not_a_game": "Pobrany plik nie jest archiwum ani programem dla Windows.",
-    "external_install.unpack_failed": "Nie udało się rozpakować pobranego pliku: {detail}"
+    "external_install.unpack_failed": "Nie udało się rozpakować pobranego pliku: {detail}",
+    "itch_import.title": "Przenieś swoje gry z itch",
+    "itch_import.message": "Gry zainstalowane w oficjalnej aplikacji itch: {count}",
+    "itch_import.detail": "Kitchen może ich używać tam, gdzie są, bez kopiowania i ponownego pobierania. Obie aplikacje będą współdzielić pliki: odinstalowanie gry w jednej usunie ją także z drugiej.",
+    "itch_import.action": "Dodaj je",
+    "itch_import.success": "Dodane gry: {count}",
+    "itch_import.none": "Nie ma więcej gier z itch do dodania."
 }

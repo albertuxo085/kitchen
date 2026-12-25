@@ -408,5 +408,11 @@
     "external_install.damaged": "Den hentede fil er beskadiget. Prøv igen.",
     "external_install.interrupted": "Downloaden blev afbrudt. Prøv igen.",
     "external_install.not_a_game": "Den hentede fil er hverken et arkiv eller et Windows-program.",
-    "external_install.unpack_failed": "Downloaden kunne ikke pakkes ud: {detail}"
+    "external_install.unpack_failed": "Downloaden kunne ikke pakkes ud: {detail}",
+    "itch_import.title": "Hent dine itch-spil",
+    "itch_import.message": "Spil installeret med den officielle itch-app: {count}",
+    "itch_import.detail": "Kitchen kan bruge dem, hvor de er, uden at kopiere eller hente dem igen. De to apps deler filerne: Afinstallerer du et spil i den ene, forsvinder det også fra den anden.",
+    "itch_import.action": "Hent dem",
+    "itch_import.success": "Tilføjede spil: {count}",
+    "itch_import.none": "Der er ikke flere itch-spil at tilføje."
 }

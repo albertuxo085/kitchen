@@ -405,5 +405,11 @@
     "external_install.damaged": "Завантажений файл пошкоджено. Спробуйте ще раз.",
     "external_install.interrupted": "Завантаження перервано. Спробуйте ще раз.",
     "external_install.not_a_game": "Завантажений файл не є архівом або програмою для Windows.",
-    "external_install.unpack_failed": "Не вдалося розпакувати завантаження: {detail}"
+    "external_install.unpack_failed": "Не вдалося розпакувати завантаження: {detail}",
+    "itch_import.title": "Додати ігри з itch",
+    "itch_import.message": "Ігри, встановлені через офіційний застосунок itch: {count}",
+    "itch_import.detail": "Kitchen може використовувати їх там, де вони є, не копіюючи й не завантажуючи знову. Файли будуть спільними для обох застосунків: якщо видалити гру в одному, вона зникне й з іншого.",
+    "itch_import.action": "Додати",
+    "itch_import.success": "Додано ігор: {count}",
+    "itch_import.none": "Більше немає ігор з itch, які можна додати."
 }

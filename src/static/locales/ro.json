@@ -409,5 +409,11 @@
     "external_install.damaged": "Fișierul descărcat este deteriorat. Încearcă din nou.",
     "external_install.interrupted": "Descărcarea a fost întreruptă. Încearcă din nou.",
     "external_install.not_a_game": "Fișierul descărcat nu este o arhivă sau un program Windows.",
-    "external_install.unpack_failed": "Descărcarea nu a putut fi dezarhivată: {detail}"
+    "external_install.unpack_failed": "Descărcarea nu a putut fi dezarhivată: {detail}",
+    "itch_import.title": "Adu jocurile tale din itch",
+    "itch_import.message": "Jocuri instalate cu aplicația oficială itch: {count}",
+    "itch_import.detail": "Kitchen le poate folosi acolo unde sunt, fără să le copieze sau să le descarce din nou. Cele două aplicații vor folosi aceleași fișiere: dacă dezinstalezi un joc într-una, dispare și din cealaltă.",
+    "itch_import.action": "Adu-le",
+    "itch_import.success": "Jocuri adăugate: {count}",
+    "itch_import.none": "Nu mai sunt jocuri itch de adăugat."
 }

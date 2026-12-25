@@ -409,5 +409,11 @@
     "external_install.damaged": "O ficheiro transferido está danificado. Tente novamente.",
     "external_install.interrupted": "A transferência foi interrompida. Tente novamente.",
     "external_install.not_a_game": "O ficheiro transferido não é um arquivo comprimido nem um programa do Windows.",
-    "external_install.unpack_failed": "Não foi possível descomprimir a transferência: {detail}"
+    "external_install.unpack_failed": "Não foi possível descomprimir a transferência: {detail}",
+    "itch_import.title": "Trazer os seus jogos do itch",
+    "itch_import.message": "Jogos instalados com a aplicação oficial do itch: {count}",
+    "itch_import.detail": "O Kitchen pode usá-los onde estão, sem os copiar nem transferir de novo. As duas aplicações vão partilhar os ficheiros: desinstalar um jogo numa também o remove da outra.",
+    "itch_import.action": "Trazer",
+    "itch_import.success": "Jogos adicionados: {count}",
+    "itch_import.none": "Não há mais jogos do itch para adicionar."
 }

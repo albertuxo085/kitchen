@@ -408,5 +408,11 @@
     "external_install.damaged": "Het gedownloade bestand is beschadigd. Probeer het opnieuw.",
     "external_install.interrupted": "De download is onderbroken. Probeer het opnieuw.",
     "external_install.not_a_game": "Het gedownloade bestand is geen archief of Windows-programma.",
-    "external_install.unpack_failed": "Kan de download niet uitpakken: {detail}"
+    "external_install.unpack_failed": "Kan de download niet uitpakken: {detail}",
+    "itch_import.title": "Je itch-games overnemen",
+    "itch_import.message": "Games geïnstalleerd met de officiële itch-app: {count}",
+    "itch_import.detail": "Kitchen kan ze gebruiken waar ze staan, zonder ze te kopiëren of opnieuw te downloaden. Beide apps delen de bestanden: als je een game in de ene verwijdert, verdwijnt die ook uit de andere.",
+    "itch_import.action": "Overnemen",
+    "itch_import.success": "Toegevoegde games: {count}",
+    "itch_import.none": "Er zijn geen itch-games meer om toe te voegen."
 }

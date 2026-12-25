@@ -408,5 +408,11 @@
     "external_install.damaged": "ダウンロードしたファイルが破損しています。もう一度お試しください。",
     "external_install.interrupted": "ダウンロードが中断されました。もう一度お試しください。",
     "external_install.not_a_game": "ダウンロードしたファイルは圧縮ファイルでも Windows プログラムでもありません。",
-    "external_install.unpack_failed": "ダウンロードしたファイルを展開できませんでした: {detail}"
+    "external_install.unpack_failed": "ダウンロードしたファイルを展開できませんでした: {detail}",
+    "itch_import.title": "itch のゲームを取り込む",
+    "itch_import.message": "公式の itch アプリでインストールしたゲーム: {count}",
+    "itch_import.detail": "コピーや再ダウンロードをせずに、今の場所のまま Kitchen で使えます。ファイルは両方のアプリで共有されるため、片方でアンインストールするともう片方からも削除されます。",
+    "itch_import.action": "取り込む",
+    "itch_import.success": "追加したゲーム: {count}",
+    "itch_import.none": "追加できる itch のゲームはもうありません。"
 }

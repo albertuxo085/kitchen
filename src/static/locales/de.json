@@ -459,5 +459,11 @@
     "external_install.damaged": "Die heruntergeladene Datei ist beschädigt. Versuche es erneut.",
     "external_install.interrupted": "Der Download wurde unterbrochen. Versuche es erneut.",
     "external_install.not_a_game": "Die heruntergeladene Datei ist weder ein Archiv noch ein Windows-Programm.",
-    "external_install.unpack_failed": "Der Download konnte nicht entpackt werden: {detail}"
+    "external_install.unpack_failed": "Der Download konnte nicht entpackt werden: {detail}",
+    "itch_import.title": "Deine itch-Spiele übernehmen",
+    "itch_import.message": "Mit der offiziellen itch-App installierte Spiele: {count}",
+    "itch_import.detail": "Kitchen kann sie dort nutzen, wo sie sind, ohne sie zu kopieren oder erneut herunterzuladen. Beide Apps teilen sich die Dateien: Wenn du ein Spiel in einer deinstallierst, verschwindet es auch aus der anderen.",
+    "itch_import.action": "Übernehmen",
+    "itch_import.success": "Hinzugefügte Spiele: {count}",
+    "itch_import.none": "Es gibt keine weiteren itch-Spiele zum Hinzufügen."
 }

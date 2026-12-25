@@ -305,5 +305,11 @@
     "external_install.damaged": "File yang diunduh rusak. Coba lagi.",
     "external_install.interrupted": "Unduhan terputus. Coba lagi.",
     "external_install.not_a_game": "File yang diunduh bukan arsip atau program Windows.",
-    "external_install.unpack_failed": "Unduhan tidak bisa diekstrak: {detail}"
+    "external_install.unpack_failed": "Unduhan tidak bisa diekstrak: {detail}",
+    "itch_import.title": "Bawa game itch Anda",
+    "itch_import.message": "Game yang terinstal dengan aplikasi resmi itch: {count}",
+    "itch_import.detail": "Kitchen dapat memakainya di tempatnya sekarang, tanpa menyalin atau mengunduh ulang. Kedua aplikasi akan berbagi file: menghapus instalan game di salah satunya juga menghapusnya dari yang lain.",
+    "itch_import.action": "Bawa",
+    "itch_import.success": "Game ditambahkan: {count}",
+    "itch_import.none": "Tidak ada lagi game itch untuk ditambahkan."
 }

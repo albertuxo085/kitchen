@@ -408,5 +408,11 @@
     "external_install.damaged": "Den nedladdade filen är skadad. Försök igen.",
     "external_install.interrupted": "Nedladdningen avbröts. Försök igen.",
     "external_install.not_a_game": "Den nedladdade filen är varken ett arkiv eller ett Windows-program.",
-    "external_install.unpack_failed": "Det gick inte att packa upp nedladdningen: {detail}"
+    "external_install.unpack_failed": "Det gick inte att packa upp nedladdningen: {detail}",
+    "itch_import.title": "Hämta dina itch-spel",
+    "itch_import.message": "Spel installerade med den officiella itch-appen: {count}",
+    "itch_import.detail": "Kitchen kan använda dem där de ligger, utan att kopiera eller ladda ner dem igen. Apparna delar filerna: avinstallerar du ett spel i den ena försvinner det även från den andra.",
+    "itch_import.action": "Hämta dem",
+    "itch_import.success": "Tillagda spel: {count}",
+    "itch_import.none": "Det finns inga fler itch-spel att lägga till."
 }

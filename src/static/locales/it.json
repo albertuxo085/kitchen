@@ -435,5 +435,11 @@
     "external_install.damaged": "Il file scaricato è danneggiato. Riprova.",
     "external_install.interrupted": "Il download è stato interrotto. Riprova.",
     "external_install.not_a_game": "Il file scaricato non è un archivio né un programma per Windows.",
-    "external_install.unpack_failed": "Impossibile estrarre il download: {detail}"
+    "external_install.unpack_failed": "Impossibile estrarre il download: {detail}",
+    "itch_import.title": "Importa i tuoi giochi di itch",
+    "itch_import.message": "Giochi installati con l’app ufficiale di itch: {count}",
+    "itch_import.detail": "Kitchen può usarli dove si trovano, senza copiarli né scaricarli di nuovo. Le due app condivideranno i file: se disinstalli un gioco in una, sparisce anche dall’altra.",
+    "itch_import.action": "Importa",
+    "itch_import.success": "Giochi aggiunti: {count}",
+    "itch_import.none": "Non ci sono altri giochi di itch da aggiungere."
 }

@@ -492,5 +492,11 @@
     "upload.preview.running": "Previsualizando cambios…",
     "steam.dialog.account": "Cuenta de Steam",
     "steam.dialog.save": "Guardar",
-    "steam.dialog.saving": "Guardando…"
+    "steam.dialog.saving": "Guardando…",
+    "itch_import.title": "Traer tus juegos de itch",
+    "itch_import.message": "Juegos instalados con la app oficial de itch: {count}",
+    "itch_import.detail": "Kitchen puede usarlos donde están, sin copiarlos ni descargarlos otra vez. Las dos apps compartirán los archivos: si desinstalas un juego en una, desaparece también de la otra.",
+    "itch_import.action": "Traerlos",
+    "itch_import.success": "Juegos añadidos: {count}",
+    "itch_import.none": "No quedan juegos de itch por añadir."
 }

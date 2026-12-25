@@ -749,5 +749,11 @@
   "preferences.advanced.components.source": "Source:",
   "preferences.advanced.components.release_notes": "Release Notes:",
   "select.placeholder": "Select...",
-  "game.sale.off": "off"
+  "game.sale.off": "off",
+  "itch_import.title": "Bring in your itch games",
+  "itch_import.message": "Games installed with the official itch app: {count}",
+  "itch_import.detail": "Kitchen can use them where they are, without copying or downloading them again. Both apps will share the files: uninstalling a game in one removes it from the other too.",
+  "itch_import.action": "Bring them in",
+  "itch_import.success": "Games added: {count}",
+  "itch_import.none": "There are no itch games left to add."
 }

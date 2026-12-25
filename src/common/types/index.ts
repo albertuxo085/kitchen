@@ -555,6 +555,9 @@ export interface PreferencesState {
   /** whether or not we've already imported appdata as an install location */
   importedOldInstallLocations: boolean;
 
+  /** whether we already offered to import the official app's games */
+  itchImportOffered: boolean;
+
   /** Steam account (userdata folder) last chosen in the Steam shortcuts dialog */
   steamUserId?: string;
 

@@ -532,5 +532,11 @@
     "external_install.damaged": "Le fichier téléchargé est endommagé. Réessayez.",
     "external_install.interrupted": "Le téléchargement a été interrompu. Réessayez.",
     "external_install.not_a_game": "Le fichier téléchargé n’est ni une archive ni un programme Windows.",
-    "external_install.unpack_failed": "Impossible d’extraire le téléchargement : {detail}"
+    "external_install.unpack_failed": "Impossible d’extraire le téléchargement : {detail}",
+    "itch_import.title": "Récupérer vos jeux itch",
+    "itch_import.message": "Jeux installés avec l’application officielle itch : {count}",
+    "itch_import.detail": "Kitchen peut les utiliser là où ils sont, sans les copier ni les télécharger à nouveau. Les deux applications partageront les fichiers : désinstaller un jeu dans l’une le supprime aussi de l’autre.",
+    "itch_import.action": "Les récupérer",
+    "itch_import.success": "Jeux ajoutés : {count}",
+    "itch_import.none": "Il ne reste aucun jeu itch à ajouter."
 }

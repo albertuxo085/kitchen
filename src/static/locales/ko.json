@@ -691,5 +691,11 @@
     "external_install.damaged": "다운로드한 파일이 손상되었습니다. 다시 시도하세요.",
     "external_install.interrupted": "다운로드가 중단되었습니다. 다시 시도하세요.",
     "external_install.not_a_game": "다운로드한 파일이 압축 파일이나 Windows 프로그램이 아닙니다.",
-    "external_install.unpack_failed": "다운로드한 파일의 압축을 풀지 못했습니다: {detail}"
+    "external_install.unpack_failed": "다운로드한 파일의 압축을 풀지 못했습니다: {detail}",
+    "itch_import.title": "itch 게임 가져오기",
+    "itch_import.message": "공식 itch 앱으로 설치한 게임: {count}",
+    "itch_import.detail": "복사하거나 다시 다운로드하지 않고 지금 위치에서 그대로 Kitchen에서 사용할 수 있습니다. 두 앱이 파일을 공유하므로 한쪽에서 게임을 제거하면 다른 쪽에서도 사라집니다.",
+    "itch_import.action": "가져오기",
+    "itch_import.success": "추가된 게임: {count}",
+    "itch_import.none": "더 추가할 itch 게임이 없습니다."
 }

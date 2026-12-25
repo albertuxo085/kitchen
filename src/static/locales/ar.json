@@ -329,5 +329,11 @@
     "external_install.damaged": "الملف الذي تم تنزيله تالف. حاول مجددًا.",
     "external_install.interrupted": "انقطع التنزيل. حاول مجددًا.",
     "external_install.not_a_game": "الملف الذي تم تنزيله ليس ملفًا مضغوطًا ولا برنامج Windows.",
-    "external_install.unpack_failed": "تعذر فك ضغط التنزيل: {detail}"
+    "external_install.unpack_failed": "تعذر فك ضغط التنزيل: {detail}",
+    "itch_import.title": "جلب ألعابك من itch",
+    "itch_import.message": "الألعاب المثبتة بتطبيق itch الرسمي: {count}",
+    "itch_import.detail": "يمكن لـ Kitchen استخدامها في مكانها دون نسخها أو تنزيلها مجددًا. سيتشارك التطبيقان الملفات: إذا ألغيت تثبيت لعبة في أحدهما فستختفي من الآخر أيضًا.",
+    "itch_import.action": "جلبها",
+    "itch_import.success": "الألعاب المضافة: {count}",
+    "itch_import.none": "لا توجد ألعاب أخرى من itch لإضافتها."
 }

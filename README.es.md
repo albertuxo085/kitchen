@@ -21,6 +21,10 @@ que encuentra todos los juegos e instala los que están alojados en otros sitios
 - **Un buscador de toda la tienda.** Busca en todo itch.io y no solo en tu
   biblioteca, con filtros para Windows, juegos gratis y contenido para adultos.
   También puedes pegar el enlace de un juego.
+- **Tus juegos de itch.** Si tienes la aplicación oficial, Kitchen te ofrece usar
+  los juegos que ya instalaste con ella, sin copiarlos ni descargarlos otra vez.
+  Las dos comparten los archivos: si desinstalas un juego en una, desaparece de
+  ambas.
 
 Todo lo demás funciona como en la aplicación oficial, y puedes tener las dos
 instaladas.

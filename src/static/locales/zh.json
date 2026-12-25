@@ -432,5 +432,11 @@
     "external_install.damaged": "下载的文件已损坏。请重试。",
     "external_install.interrupted": "下载已中断。请重试。",
     "external_install.not_a_game": "下载的文件不是压缩包或 Windows 程序。",
-    "external_install.unpack_failed": "无法解压下载的文件：{detail}"
+    "external_install.unpack_failed": "无法解压下载的文件：{detail}",
+    "itch_import.title": "导入您的 itch 游戏",
+    "itch_import.message": "通过 itch 官方应用安装的游戏：{count}",
+    "itch_import.detail": "Kitchen 可以直接在原位置使用它们，无需复制或重新下载。两个应用将共享文件：在其中一个卸载游戏，另一个中也会消失。",
+    "itch_import.action": "导入",
+    "itch_import.success": "已添加的游戏：{count}",
+    "itch_import.none": "没有更多可添加的 itch 游戏。"
 }

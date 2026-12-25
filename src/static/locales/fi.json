@@ -471,5 +471,11 @@
     "external_install.damaged": "Ladattu tiedosto on vioittunut. Yritä uudelleen.",
     "external_install.interrupted": "Lataus keskeytyi. Yritä uudelleen.",
     "external_install.not_a_game": "Ladattu tiedosto ei ole pakattu tiedosto eikä Windows-ohjelma.",
-    "external_install.unpack_failed": "Latausta ei voitu purkaa: {detail}"
+    "external_install.unpack_failed": "Latausta ei voitu purkaa: {detail}",
+    "itch_import.title": "Tuo itch-pelisi",
+    "itch_import.message": "Virallisella itch-sovelluksella asennettuja pelejä: {count}",
+    "itch_import.detail": "Kitchen voi käyttää niitä nykyisessä paikassaan ilman kopiointia tai uutta latausta. Sovellukset jakavat tiedostot: jos poistat pelin toisesta, se katoaa myös toisesta.",
+    "itch_import.action": "Tuo pelit",
+    "itch_import.success": "Lisättyjä pelejä: {count}",
+    "itch_import.none": "Lisättäviä itch-pelejä ei ole enää."
 }

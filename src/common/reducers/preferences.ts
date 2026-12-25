@@ -25,6 +25,7 @@ export const initialState: PreferencesState = {
   enableTabs: false,
   lastSuccessfulSetupVersion: undefined,
   importedOldInstallLocations: false,
+  itchImportOffered: false,
   recentPushFolders: [],
 };
 

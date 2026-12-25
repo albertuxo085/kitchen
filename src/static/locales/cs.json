@@ -409,5 +409,11 @@
     "external_install.damaged": "Stažený soubor je poškozený. Zkuste to znovu.",
     "external_install.interrupted": "Stahování bylo přerušeno. Zkuste to znovu.",
     "external_install.not_a_game": "Stažený soubor není archiv ani program pro Windows.",
-    "external_install.unpack_failed": "Stažený soubor se nepodařilo rozbalit: {detail}"
+    "external_install.unpack_failed": "Stažený soubor se nepodařilo rozbalit: {detail}",
+    "itch_import.title": "Převzít hry z itch",
+    "itch_import.message": "Hry nainstalované oficiální aplikací itch: {count}",
+    "itch_import.detail": "Kitchen je může používat tam, kde jsou, bez kopírování a nového stahování. Obě aplikace budou soubory sdílet: když hru odinstalujete v jedné, zmizí i z druhé.",
+    "itch_import.action": "Převzít",
+    "itch_import.success": "Přidané hry: {count}",
+    "itch_import.none": "Nezbývají žádné hry z itch k přidání."
 }

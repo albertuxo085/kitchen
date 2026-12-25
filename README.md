@@ -22,6 +22,9 @@ that finds every game and installs the ones hosted elsewhere.
 - **A store search.** It covers all of itch.io instead of just your library,
   with filters for Windows, free and adult games. You can also paste a link to
   a game.
+- **Your itch games.** If you have the official app, Kitchen offers to use the
+  games you already installed with it, without copying or downloading them again.
+  Both apps share the files, so uninstalling a game in one removes it from both.
 
 Everything else works as in the official app, and both can be installed side
 by side.

@@ -99,6 +99,15 @@ const LocationsPage = ({ sequence }: MeatProps) => {
         <FilterSpacer />
         <FilterGroup>
           <FilterOptionButton
+            onClick={() => dispatch(actions.importFromItch({}))}
+          >
+            <FilterOptionIcon icon="download" />
+            {T(["itch_import.title"])}
+          </FilterOptionButton>
+        </FilterGroup>
+        <FilterSpacer />
+        <FilterGroup>
+          <FilterOptionButton
             onClick={() =>
               dispatch(actions.addInstallLocation({ wind: ambientWind() }))
             }

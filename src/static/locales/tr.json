@@ -462,5 +462,11 @@
     "external_install.damaged": "İndirilen dosya bozuk. Yeniden deneyin.",
     "external_install.interrupted": "İndirme yarıda kesildi. Yeniden deneyin.",
     "external_install.not_a_game": "İndirilen dosya bir arşiv veya Windows programı değil.",
-    "external_install.unpack_failed": "İndirilen arşiv açılamadı: {detail}"
+    "external_install.unpack_failed": "İndirilen arşiv açılamadı: {detail}",
+    "itch_import.title": "itch oyunlarınızı ekleyin",
+    "itch_import.message": "Resmî itch uygulamasıyla yüklenen oyunlar: {count}",
+    "itch_import.detail": "Kitchen onları kopyalamadan veya yeniden indirmeden bulundukları yerde kullanabilir. İki uygulama dosyaları paylaşır: bir oyunu birinden kaldırırsanız diğerinden de silinir.",
+    "itch_import.action": "Ekle",
+    "itch_import.success": "Eklenen oyunlar: {count}",
+    "itch_import.none": "Eklenecek başka itch oyunu yok."
 }

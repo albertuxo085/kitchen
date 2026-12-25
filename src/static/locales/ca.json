@@ -422,5 +422,11 @@
     "external_install.damaged": "El fitxer baixat està malmès. Torna-ho a provar.",
     "external_install.interrupted": "La baixada s’ha interromput. Torna-ho a provar.",
     "external_install.not_a_game": "El fitxer baixat no és un fitxer comprimit ni un programa de Windows.",
-    "external_install.unpack_failed": "No s’ha pogut descomprimir la baixada: {detail}"
+    "external_install.unpack_failed": "No s’ha pogut descomprimir la baixada: {detail}",
+    "itch_import.title": "Porta els teus jocs d’itch",
+    "itch_import.message": "Jocs instal·lats amb l’aplicació oficial d’itch: {count}",
+    "itch_import.detail": "Kitchen els pot fer servir allà on són, sense copiar-los ni tornar-los a baixar. Les dues aplicacions compartiran els fitxers: si desinstal·les un joc en una, també desapareix de l’altra.",
+    "itch_import.action": "Porta’ls",
+    "itch_import.success": "Jocs afegits: {count}",
+    "itch_import.none": "No queden jocs d’itch per afegir."
 }

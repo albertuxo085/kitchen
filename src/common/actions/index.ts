@@ -553,6 +553,8 @@ export const actions = wireActions({
     id: string;
   }>(),
   scanInstallLocations: action<{}>(),
+  /** offer to bring in the games installed with the official app */
+  importFromItch: action<{}>(),
   newItemsImported: action<{}>(),
   installLocationsChanged: action<{}>(),
 

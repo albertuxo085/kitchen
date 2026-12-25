@@ -704,5 +704,11 @@
     "external_install.damaged": "Изтегленият файл е повреден. Опитайте отново.",
     "external_install.interrupted": "Изтеглянето беше прекъснато. Опитайте отново.",
     "external_install.not_a_game": "Изтегленият файл не е архив или програма за Windows.",
-    "external_install.unpack_failed": "Изтегленият файл не можа да се разархивира: {detail}"
+    "external_install.unpack_failed": "Изтегленият файл не можа да се разархивира: {detail}",
+    "itch_import.title": "Добавяне на игрите от itch",
+    "itch_import.message": "Игри, инсталирани с официалното приложение itch: {count}",
+    "itch_import.detail": "Kitchen може да ги използва там, където са, без копиране или ново изтегляне. Двете приложения ще споделят файловете: ако деинсталирате игра в едното, тя изчезва и от другото.",
+    "itch_import.action": "Добавяне",
+    "itch_import.success": "Добавени игри: {count}",
+    "itch_import.none": "Няма повече игри от itch за добавяне."
 }

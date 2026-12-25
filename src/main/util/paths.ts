@@ -23,6 +23,11 @@ export function butlerDbPath(): string {
   return join(app.getPath("userData"), "db", dbName);
 }
 
+/** Database of the official app, which keeps its data in "itch" */
+export function officialAppDbPath(): string {
+  return join(app.getPath("appData"), "itch", "db", "butler.db");
+}
+
 export function prereqsPath(): string {
   return join(app.getPath("userData"), "prereqs");
 }

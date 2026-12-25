@@ -409,5 +409,11 @@
     "external_install.damaged": "O arquivo baixado está danificado. Tente de novo.",
     "external_install.interrupted": "O download foi interrompido. Tente de novo.",
     "external_install.not_a_game": "O arquivo baixado não é um arquivo compactado nem um programa do Windows.",
-    "external_install.unpack_failed": "Não foi possível descompactar o download: {detail}"
+    "external_install.unpack_failed": "Não foi possível descompactar o download: {detail}",
+    "itch_import.title": "Trazer seus jogos do itch",
+    "itch_import.message": "Jogos instalados com o aplicativo oficial do itch: {count}",
+    "itch_import.detail": "O Kitchen pode usá-los onde estão, sem copiar nem baixar de novo. Os dois aplicativos vão compartilhar os arquivos: desinstalar um jogo em um também o remove do outro.",
+    "itch_import.action": "Trazer",
+    "itch_import.success": "Jogos adicionados: {count}",
+    "itch_import.none": "Não há mais jogos do itch para adicionar."
 }
