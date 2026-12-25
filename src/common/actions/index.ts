@@ -12,6 +12,7 @@ import {
   InstallLocationSummary,
   PublishPushComparison,
   PublishPushTopChangedFiles,
+  Upload,
 } from "common/butlerd/messages";
 import { LogEntry } from "common/logger";
 import { TypedModal, TypedModalUpdate } from "common/modals";
@@ -654,6 +655,12 @@ export const actions = wireActions({
 
     /** the upload we picked */
     uploadId?: number;
+  }>(),
+  /** download an upload from the site it's hosted on, then install it */
+  installExternalUpload: action<{
+    game: Game;
+    upload: Upload;
+    installLocationId: string;
   }>(),
   queueLaunch: action<{ cave: Cave }>(),
   launchEnded: action<{}>(),

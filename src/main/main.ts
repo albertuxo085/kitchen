@@ -19,6 +19,7 @@ import { isTrustedFrame } from "main/util/trusted-sender";
 
 import { actions } from "common/actions";
 import { partitionForUser } from "common/util/partition-for-user";
+import { searchGames } from "main/net/search-games";
 import {
   app,
   dialog,
@@ -50,7 +51,8 @@ import { stopForwarding } from "common/util/store-sync";
 // rather than an itch:// url so a web page can't trigger it
 const SHUTDOWN_FLAG = "--shutdown";
 
-const appUserModelId = "io.itch.itch";
+// distinct from itch, so that Windows doesn't group both apps together
+const appUserModelId = env.isCanary ? "io.itch.kitch" : "io.itch.itch";
 
 const registerSync = (
   syncHandlers: SyncIpcHandlers,
@@ -185,6 +187,7 @@ export function main() {
 
           return ourSession.getCacheSize();
         },
+        searchGames,
         getGPUFeatureStatus: async (_x) => {
           return app.getGPUFeatureStatus();
         },

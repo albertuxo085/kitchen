@@ -53,7 +53,31 @@ export type SysinfoReport = {
   osInfo: SysinfoOs | string;
 };
 
+export interface SearchGamesQuery {
+  userId: number;
+  query: string;
+  windowsOnly: boolean;
+  /** also search games marked as adult, which itch.io leaves out */
+  adult: boolean;
+}
+
+/** A game as shown in the website's search results */
+export interface StoreGame {
+  id: number;
+  url: string;
+  title: string;
+  author: string;
+  shortText: string;
+  genre: string;
+  /** empty for free games */
+  price: string;
+  coverUrl: string;
+  platforms: ("windows" | "linux" | "osx" | "android" | "web")[];
+  adult: boolean;
+}
+
 export type AsyncIpcHandlers = {
+  searchGames: (search: SearchGamesQuery) => Promise<StoreGame[]>;
   showOpenDialog: (o: OpenDialogOptions) => Promise<string[]>;
   getUserCacheSize: (n: number) => Promise<number>;
   getGPUFeatureStatus: (x: undefined) => Promise<any>;

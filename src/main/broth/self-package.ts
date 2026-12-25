@@ -14,6 +14,11 @@ import {
 import { actions } from "common/actions";
 import { Logger } from "common/logger";
 
+// This fork isn't published on broth: letting itch-setup upgrade it would
+// replace it with the official build, dropping external downloads and the
+// store search. New versions are installed by running their installer.
+const selfUpdateEnabled: boolean = false;
+
 export class SelfPackage implements PackageLike {
   private store: Store;
   private name: string;
@@ -36,6 +41,10 @@ export class SelfPackage implements PackageLike {
 
   async upgrade(opts: UpgradeOpts) {
     const logger = this.makeLogger(opts.logger);
+    if (!selfUpdateEnabled) {
+      logger.info(`Self-update is disabled in this build`);
+      return;
+    }
 
     await itchSetupLock.with(logger, "check for self-update", async () => {
       const { store } = this;

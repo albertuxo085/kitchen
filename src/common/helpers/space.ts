@@ -268,6 +268,8 @@ export function internalPageToIcon(
   switch (internalPage) {
     case "featured":
       return "itchio";
+    case "search":
+      return "search";
     case "dashboard":
       return "archive";
     case "upload":

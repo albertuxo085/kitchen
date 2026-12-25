@@ -4,6 +4,7 @@ import abortTask from "main/reactors/tasks/abort-task";
 
 import queueGame from "main/reactors/tasks/queue-game";
 
+import installExternal from "main/reactors/tasks/install-external";
 import queueCaveReinstall from "main/reactors/tasks/queue-cave-reinstall";
 import queueCaveUninstall from "main/reactors/tasks/queue-cave-uninstall";
 import exploreCave from "main/reactors/tasks/explore-cave";
@@ -15,6 +16,7 @@ export default function (watcher: Watcher) {
   abortTask(watcher);
 
   queueGame(watcher);
+  installExternal(watcher);
   queueCaveReinstall(watcher);
   queueCaveUninstall(watcher);
   exploreCave(watcher);

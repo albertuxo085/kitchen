@@ -127,6 +127,11 @@ const Shortcuts = () => (
       label={["sidebar.explore"]}
     />
     <SidebarLink
+      url="itch://search"
+      icon="search"
+      label={["search.placeholder"]}
+    />
+    <SidebarLink
       url="itch://library"
       icon="heart-filled"
       label={["sidebar.library"]}

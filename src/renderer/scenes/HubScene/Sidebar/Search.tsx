@@ -2,6 +2,7 @@ import classNames from "classnames";
 import { actions } from "common/actions";
 import * as messages from "common/butlerd/messages";
 import {
+  parseGamePageUrl,
   urlForBundle,
   urlForCollection,
   urlForGame,
@@ -61,7 +62,12 @@ const Search = () => {
       return;
     }
     close();
-    dispatch(actions.navigate({ wind: "root", url: urlForSearch(query) }));
+    dispatch(
+      actions.navigate({
+        wind: "root",
+        url: parseGamePageUrl(query) ?? urlForSearch(query),
+      })
+    );
   };
 
   const trigger = useMemo(

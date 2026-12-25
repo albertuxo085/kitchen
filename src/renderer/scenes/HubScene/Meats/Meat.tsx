@@ -16,6 +16,7 @@ import CavePage from "renderer/pages/CavePage";
 import GamePage from "renderer/pages/GamePage";
 import InstallPage from "renderer/pages/InstallPage";
 import FeaturedPage from "renderer/pages/FeaturedPage";
+import SearchPage from "renderer/pages/SearchPage";
 import LibraryPage from "renderer/pages/LibraryPage";
 import BundlePage from "renderer/pages/BundlePage";
 import OwnedPage from "renderer/pages/LibraryPage/OwnedPage";
@@ -192,6 +193,8 @@ function getConcrete(
       return InstallPage;
     case "featured":
       return FeaturedPage;
+    case "search":
+      return SearchPage;
     case "collections":
       if (firstPathElement) {
         return CollectionPage;

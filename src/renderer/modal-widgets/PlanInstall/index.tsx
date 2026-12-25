@@ -10,6 +10,7 @@ import {
   InstallPlanInfo,
   Platform,
   Upload,
+  UploadStorage,
   InstallGetUploads,
   InstallPlanUpload,
 } from "common/butlerd/messages";
@@ -102,10 +103,21 @@ const ComputingSpace = () => (
 const PlanError = ({
   error,
   onShowError,
+  isExternal,
 }: {
   error: Error;
   onShowError: () => void;
+  /** whether we can get the upload from the site it's hosted on */
+  isExternal: boolean;
 }) => {
+  if (isExternal) {
+    return (
+      <div className={styles.adoptHint}>
+        {T(_("plan_install.external_hint"))}
+      </div>
+    );
+  }
+
   const unsupportedHost =
     asRequestError(error)?.rpcError.code === Code.UnsupportedHost;
   return (
@@ -413,6 +425,13 @@ const PlanInstall = ({ modal }: Props) => {
     error ?? (installLocations.length === 0 ? locationsError : undefined);
   const canInstall =
     !shownError && !busy && !!pickedUpload && !!pickedInstallLocation;
+  // butler only installs external uploads that link straight to a file
+  const mustFetchExternally =
+    !busy &&
+    !infoBusy &&
+    !!error &&
+    !!pickedInstallLocation &&
+    pickedUpload?.storage === UploadStorage.External;
 
   const locationOptions: InstallLocationOption[] = installLocations.map(
     (il) => ({
@@ -518,6 +537,16 @@ const PlanInstall = ({ modal }: Props) => {
 
   const onInstall = () => {
     close();
+    if (mustFetchExternally && pickedUpload && pickedInstallLocation) {
+      dispatch(
+        actions.installExternalUpload({
+          game,
+          upload: pickedUpload,
+          installLocationId: pickedInstallLocation.id,
+        })
+      );
+      return;
+    }
     doAsync(async () => {
       const upload = pickedUpload;
       if (!upload) {
@@ -606,6 +635,7 @@ const PlanInstall = ({ modal }: Props) => {
       ) : shownError ? (
         <PlanError
           error={shownError}
+          isExternal={mustFetchExternally}
           onShowError={() => showError(shownError, (error && log) || "")}
         />
       ) : (
@@ -624,7 +654,7 @@ const PlanInstall = ({ modal }: Props) => {
         <Button onClick={close}>{T(["prompt.action.cancel"])}</Button>
         <Filler />
         <Button
-          disabled={!canInstall}
+          disabled={!canInstall && !mustFetchExternally}
           icon="install"
           primary={!pickedIsIncompatible}
           onClick={onInstall}

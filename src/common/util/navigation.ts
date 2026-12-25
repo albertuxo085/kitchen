@@ -69,5 +69,13 @@ export function urlForInstallLocation(installLocationId: string) {
 }
 
 export function urlForSearch(query: string) {
-  return `${urls.itchio}/search?q=${encodeURIComponent(query)}`;
+  return `itch://search?q=${encodeURIComponent(query)}`;
+}
+
+/** the page of a game, if that's what was typed or pasted */
+export function parseGamePageUrl(input: string): string | null {
+  const match = input
+    .trim()
+    .match(/^(?:https?:\/\/)?([\w-]+)\.itch\.io\/([\w-]+)\/?(?:[?#].*)?$/i);
+  return match ? `https://${match[1].toLowerCase()}.itch.io/${match[2]}` : null;
 }

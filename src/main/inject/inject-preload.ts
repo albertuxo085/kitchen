@@ -12,7 +12,11 @@ import { parse, format } from "url";
 import qs from "querystring";
 import { Logger } from "common/logger";
 import { Message } from "common/helpers/bridge";
-import { emitAsyncIpcEvent, emitSyncIpcEvent } from "common/ipc";
+import {
+  emitAsyncIpcEvent,
+  emitSyncIpcEvent,
+  SearchGamesQuery,
+} from "common/ipc";
 import { Store } from "common/types";
 import { convertMessage } from "common/helpers/bridge";
 import {
@@ -74,6 +78,9 @@ export const mainWorldSupplement = {
     },
     getUserCacheSize: (userId: number) => {
       return emitAsyncIpcEvent("getUserCacheSize", userId);
+    },
+    searchGames: (search: SearchGamesQuery) => {
+      return emitAsyncIpcEvent("searchGames", search);
     },
     getGPUFeatureStatus: () => {
       return emitAsyncIpcEvent("getGPUFeatureStatus", undefined);
